@@ -10,6 +10,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
+    env:
+      PUBLISH_RELEASE: ${{ github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v') }}
     permissions:
       contents: write
     steps:
@@ -27,18 +29,23 @@ jobs:
           chown -R builder:builder .
           runuser -u builder -- makepkg --noconfirm
 
+      - name: Prepare release downloads
+        if: env.PUBLISH_RELEASE == 'true'
+        shell: bash
+        run: |
           package=(freemono-nerd-*.pkg.tar.zst)
           scripts/collect-fonts src/patched "${package[0]}" dist/fonts
           mv "${package[0]}" dist/
 
       - uses: actions/upload-artifact@v4
+        if: env.PUBLISH_RELEASE == 'true'
         with:
           name: FreeMono-Nerd-Font
           path: dist/fonts/
           if-no-files-found: error
 
       - name: Publish release downloads
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: env.PUBLISH_RELEASE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
