@@ -1,0 +1,7 @@
+FreeMono is part of GNU FreeFont 20120503.
+Editable font sources: https://ftp.gnu.org/gnu/freefont/freefont-src-20120503.tar.gz
+Project: https://www.gnu.org/software/freefont/
+
+FreeMono Nerd Font combines FreeMono with the icon sets supplied by Nerd Fonts v3.5.1.
+Patcher and icon sources: https://github.com/ryanoasis/nerd-fonts/tree/v3.5.1
+Build recipe: https://github.com/kurumihere/freemono-nerd

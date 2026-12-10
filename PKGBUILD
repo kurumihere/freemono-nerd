@@ -1,7 +1,7 @@
 pkgname=freemono-nerd
 pkgver=20120503.3.5.1
-pkgrel=1
-pkgdesc='GNU FreeFont with single-cell Nerd Fonts icons in FreeMono'
+pkgrel=2
+pkgdesc='GNU FreeFont with Nerd Fonts icons in FreeMono'
 arch=('any')
 url='https://github.com/kurumihere/freemono-nerd'
 license=('GPL-3.0-or-later' 'custom')
@@ -12,18 +12,19 @@ conflicts=('gnu-free-fonts' 'ttf-freefont')
 _freefont=20120503
 _nerdfonts=3.5.1
 source=("https://ftp.gnu.org/gnu/freefont/freefont-otf-${_freefont}.tar.gz"
+        "https://ftp.gnu.org/gnu/freefont/freefont-ttf-${_freefont}.zip"
         "FontPatcher-${_nerdfonts}.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v${_nerdfonts}/FontPatcher.zip"
         '65-freemono-nerd.conf')
 sha256sums=('3a6c51868c71b006c33c4bcde63d90927e6fcca8f51c965b8ad62d021614a860'
+            '7c85baf1bf82a1a1845d1322112bc6ca982221b484e3b3925022e25b5cae89af'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
-            'c950d73a6f4bee6897ad7f0d939a2f281cfa2cd7aceb5b14587353e781b6ca98')
+            '8e43f6312d342ebd8b39114ea36b87c478c9a669a2e93b8da01a9b3c02cd2cf7')
 
 build() {
-  local font
   mkdir -p patched
-  for font in "freefont-${_freefont}"/FreeMono*.otf; do
-    python font-patcher --complete --single-width-glyphs --careful --quiet --outputdir patched "$font"
-  done
+  printf '%s\0' "freefont-${_freefont}"/FreeMono*.{otf,ttf} |
+    xargs -0 -P "$(nproc)" -I '{}' \
+      python font-patcher --complete --careful --quiet --outputdir patched '{}'
 }
 
 package() {
