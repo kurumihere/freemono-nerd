@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+patched=${1:?Pass the directory of patched fonts}
+package=${2:?Pass the built Arch package}
+destination=${3:?Pass the output directory}
+
+install -Dm644 -t "$destination/otf" "$patched"/*.otf
+install -Dm644 -t "$destination/ttf" "$patched"/*.ttf
+install -Dm644 "$(dirname "$0")/../SOURCES" "$destination/SOURCES"
+mkdir -p "$destination/licenses"
+bsdtar -xf "$package" -C "$destination/licenses" --strip-components 4 usr/share/licenses/freemono-nerd/
